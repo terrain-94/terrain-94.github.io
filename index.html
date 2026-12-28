@@ -2,47 +2,92 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cartes de terrain</title>
-<meta name="description" content="Cartes de terrain des bénévoles : boîtage et collage d'affiches.">
-<meta name="theme-color" content="#06222e">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306222e'/%3E%3Cpath d='M32 12c-8 0-14 6-14 14 0 10 14 26 14 26s14-16 14-26c0-8-6-14-14-14z' fill='%23ff2e7e'/%3E%3Ccircle cx='32' cy='26' r='5' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cartes de terrain · Villiers-sur-Marne</title>
+<meta name="description" content="Boîtage et collage à Villiers-sur-Marne : suivre l'avancée et s'organiser.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://terrain-94.github.io/">
+<meta property="og:title" content="Cartes de terrain · Villiers-sur-Marne">
+<meta property="og:description" content="Boîtage et collage : suivre l'avancée et s'organiser.">
+<meta property="og:image" content="https://terrain-94.github.io/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--panel:light-dark(#fff,#0b2f3d);--ink:light-dark(#06222e,#e6f4f8);--soft:light-dark(#4b6470,#9fbac4);--line:light-dark(#c9e2ea,#1d4656);--acc:#ff2e7e}
+:root{
+  color-scheme: light;
+  /* couleurs relevées sur l'affiche « Croire en nous » */
+  --bleu:#001696; --rouge:#ff0000; --orange:#ff7700;
+  --encre:#151a3a; --gris:#5d6280;
+}
+@supports (color: color(display-p3 1 0 0)){
+  :root{
+    --bleu:color(display-p3 .012 .082 .565);
+    --rouge:color(display-p3 .973 .016 .02);
+    --orange:color(display-p3 .988 .463 .102);
+  }
+}
 *{box-sizing:border-box}
-body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;display:flex;flex-direction:column}
-header{background:#06222e;color:#e6f4f8;padding:28px 20px 26px;text-align:center}
-h1,h2{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.1;margin:0}
-h1{font-size:clamp(28px,7vw,42px)}
-header p{margin:8px 0 0;color:#9fbac4}
-main{flex:1;width:100%;max-width:560px;margin:0 auto;padding:22px 16px 30px}
-.ville{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 16px 16px;margin-bottom:16px}
-.ville h2{font-size:24px;margin-bottom:14px}
-.btn{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;color:#fff;background:#06222e;border-radius:12px;padding:16px 18px;min-height:60px;font-weight:600;font-size:18px;margin-top:10px}
-.btn.b1{background:#18a058}
-.btn.b2{background:#2f6fe0}
-.btn small{display:block;font-weight:400;font-size:13px;opacity:.9}
-.btn .fl{font-size:22px}
-.btn:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-.btn[aria-disabled=true]{background:light-dark(#9fb3bb,#33505c);pointer-events:none}
-footer{text-align:center;color:var(--soft);font-size:13px;padding:0 16px 22px}
+/* largeur de l'affiche sur téléphone et tablette : pleine largeur, sans dépasser 62 % de la hauteur d'écran */
+:root{--pw:min(100vw,46.5vh)}
+@supports (height:1dvh){:root{--pw:min(100vw,46.5dvh)}}
+html,body{margin:0;background:#fff}
+body{min-height:100vh;min-height:100dvh;color:var(--encre);font:500 16px/1.4 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.affiche{margin:0}
+.affiche img{display:block;width:var(--pw);height:auto;margin:0 auto;
+  -webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 99%);mask-image:linear-gradient(to bottom,#000 72%,transparent 99%)}
+main{position:relative;z-index:1;max-width:560px;margin:calc(var(--pw) * -.12) auto 0;padding:0 18px calc(22px + env(safe-area-inset-bottom))}
+.lieu{display:none;margin:0 0 2px;font:600 12.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--rouge)}
+h1{margin:0 0 10px;font:400 46px/0.95 "Bebas Neue",Impact,"Arial Narrow",sans-serif;letter-spacing:.005em;color:var(--bleu)}
+.carte{--c:var(--bleu);display:block;margin:12px 0;padding:14px 18px 15px;border:2.5px solid var(--c);border-radius:16px;
+  background:#fff;color:inherit;text-decoration:none;box-shadow:0 8px 22px rgba(0,22,150,.10);
+  transition:transform .12s ease,box-shadow .12s ease,background-color .12s ease;-webkit-tap-highlight-color:transparent}
+.carte .t{display:inline-block;font:400 35px/1 "Bebas Neue",Impact,"Arial Narrow",sans-serif;letter-spacing:.01em;color:var(--c)}
+.carte .d{display:block;margin-top:5px;font:500 15px/1.35 Inter,system-ui,sans-serif;color:var(--encre)}
+.collage{--c:var(--rouge)}
+/* comme le « E » de l'affiche : du orange au rouge */
+.collage .t{background:linear-gradient(115deg,var(--orange) 0,var(--rouge) 1.35em);-webkit-background-clip:text;background-clip:text;color:transparent}
+.carte:active{transform:scale(.985);background:#f6f7fc}
+.carte:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+@media (hover:hover){.carte:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,22,150,.16)}}
+.pied{margin:18px 2px 0;font-size:13.5px;color:var(--gris)}
+
+/* écran large : l'affiche à gauche sur toute la hauteur, les cartes à droite */
+@media (min-width:860px) and (min-aspect-ratio:6/5){
+  body{display:grid;grid-template-columns:min(75vh,calc(100vw - 460px)) 1fr;align-items:center}
+  .affiche{position:sticky;top:0;height:100vh;height:100dvh}
+  .affiche img{width:100%;height:100%;object-fit:contain;object-position:center;-webkit-mask-image:none;mask-image:none}
+  main{margin:0;padding:40px clamp(28px,6vw,96px);max-width:620px}
+  .lieu{display:block}
+  h1{font-size:64px}
+  .carte{padding:18px 22px 19px}
+  .carte .t{font-size:40px}
+  .carte .d{font-size:16px}
+}
 </style>
 </head>
 <body>
-<header>
-  <h1>Cartes de terrain</h1>
-  <p>Boîtage et collage d'affiches</p>
-</header>
+<figure class="affiche">
+  <img src="img/fond-1000.jpg" srcset="img/fond-1000.jpg 1000w, img/fond-2000.jpg 2000w"
+       sizes="(min-width:860px) and (min-aspect-ratio:6/5) 75vh, min(100vw, 47vh)"
+       width="1000" height="1333" alt="Affiche « Croire en nous »" fetchpriority="high">
+</figure>
 <main>
-  <section class="ville" aria-labelledby="v-villiers">
-    <h2 id="v-villiers">Villiers-sur-Marne</h2>
-    <a class="btn b1" href="villiers/boitage/"><span>Carte de boîtage<small>Valider et réserver les rues</small></span><span class="fl" aria-hidden="true">→</span></a>
-    <a class="btn b2" href="villiers/affiches/"><span>Carte des affiches<small>Bientôt disponible</small></span><span class="fl" aria-hidden="true">→</span></a>
-  </section>
+  <p class="lieu">Cartes de terrain</p>
+  <h1>Villiers-sur-Marne</h1>
+  <a class="carte boitage" href="villiers/boitage/">
+    <span class="t">Carte de boîtage</span>
+    <span class="d">Pour suivre l'avancée du boîtage et renseigner nos passages</span>
+  </a>
+  <a class="carte collage" href="villiers/collage/">
+    <span class="t">Carte de collage</span>
+    <span class="d">Pour suivre et organiser les tournées de collage</span>
+  </a>
+  <p class="pied">Les autres villes de la circonscription s'ajouteront ici.</p>
 </main>
-<footer>Les autres villes s'ajouteront ici.</footer>
 </body>
 </html>
