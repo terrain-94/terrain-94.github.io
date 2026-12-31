@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Réactiver la localisation · Cartes de terrain</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bleu:#001696;--rouge:#ff0000;--vert:#0f8a4b;--encre:#151a3a;--gris:#5d6280;--fond:#f3f4fa}
+@supports (color: color(display-p3 1 0 0)){:root{--bleu:color(display-p3 .012 .082 .565);--rouge:color(display-p3 .973 .016 .02)}}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff}
+body{color:var(--encre);font:500 16px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:620px;margin:0 auto;padding:18px 18px calc(32px + env(safe-area-inset-bottom))}
+.top{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.top a{color:#fff;background:#d62839;border-radius:8px;padding:6px 13px;font-weight:700;font-size:14.5px;text-decoration:none}
+.top a.b{background:var(--bleu)}
+h1{margin:4px 0 6px;font:400 44px/0.95 "Bebas Neue",Impact,"Arial Narrow",sans-serif;color:var(--bleu)}
+h2{margin:26px 0 8px;font:400 28px/1 "Bebas Neue",Impact,"Arial Narrow",sans-serif;color:var(--bleu)}
+p{margin:8px 0}
+.etat{margin:14px 0 10px;padding:12px 14px;border-radius:12px;background:var(--fond);font-weight:600}
+.etat.ok{background:#e4f5ec;color:#0b5d33}
+.etat.ko{background:#fde8e8;color:#8f1020}
+button.test{display:block;width:100%;border:0;border-radius:12px;padding:14px 16px;background:var(--bleu);color:#fff;font:700 17px/1.2 Inter,system-ui,sans-serif;cursor:pointer}
+button.test:disabled{opacity:.6}
+#res{min-height:1.4em;margin:10px 0 0;font-weight:600}
+#res.ok{color:var(--vert)} #res.ko{color:#b3121f}
+ol{margin:6px 0 0;padding-left:22px}
+li{margin:8px 0}
+b{font-weight:700}
+.alerte{border:2.5px solid var(--rouge);border-radius:12px;padding:10px 14px;margin:14px 0}
+details{border:1.5px solid #dfe2ee;border-radius:12px;margin:10px 0;padding:0 14px}
+details[open]{padding-bottom:8px}
+summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--bleu)}
+.note{color:var(--gris);font-size:14.5px}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><a href="../">Accueil</a><a class="b" href="../villiers/boitage/">Carte de boîtage</a><a class="b" href="../villiers/collage/">Carte de collage</a></div>
+  <h1>Réactiver la localisation</h1>
+  <p>Si tu as refusé la localisation une fois, ton téléphone ne la redemande plus : il faut la réautoriser dans les réglages. Suis les étapes ci-dessous, puis teste ici.</p>
+
+  <div class="etat" id="etat">État de la localisation pour ce site : vérification…</div>
+  <button class="test" id="test" type="button">Tester ma localisation</button>
+  <p id="res" role="status" aria-live="polite"></p>
+
+  <div class="alerte" id="inapp" hidden>
+    <b>Tu as ouvert le lien depuis une application</b> (WhatsApp, Instagram, Facebook…). Ces applications bloquent souvent la localisation.
+    Ouvre la page dans ton navigateur : menu <b>⋮</b> ou <b>···</b> en haut à droite, puis <b>« Ouvrir dans Chrome »</b> ou <b>« Ouvrir dans le navigateur »</b>.
+  </div>
+
+  <h2 id="titre-moi">Sur ton téléphone</h2>
+  <div id="moi"></div>
+
+  <h2>Autres téléphones et navigateurs</h2>
+  <div id="autres"></div>
+
+  <h2>Toujours bloqué ?</h2>
+  <ul>
+    <li>Après avoir changé un réglage, <b>ferme complètement le navigateur</b>, rouvre le lien, puis touche « Tester ma localisation ».</li>
+    <li>Ouvre bien les cartes par <b>terrain-94.github.io</b> : l'autorisation donnée à ce site vaut pour les deux cartes.</li>
+    <li>À l'intérieur d'un bâtiment, la position peut mettre du temps : réessaie près d'une fenêtre ou dehors.</li>
+  </ul>
+  <p class="note">Les intitulés exacts changent un peu selon les modèles et les versions.</p>
+</main>
+
+<template id="t-android-chrome">
+  <details data-k="android-chrome"><summary>Android · Chrome</summary>
+  <ol>
+    <li><b>Autoriser le site dans Chrome.</b> Sur cette page, touche l'icône à gauche de l'adresse <b>terrain-94.github.io</b>. Dans la fenêtre qui s'ouvre, active <b>« Position »</b> (ou <b>Autorisations</b> → <b>Position</b> → <b>Autoriser</b>). Si tu vois <b>« Réinitialiser les autorisations »</b>, touche-le, puis touche « Tester ma localisation » et réponds <b>« Autoriser »</b>.</li>
+    <li><b>Autoriser Chrome dans le téléphone.</b> Paramètres du téléphone → <b>Applications</b> → <b>Chrome</b> → <b>Autorisations</b> → <b>Position</b> → <b>« Autoriser seulement si l'appli est en cours d'utilisation »</b>, et active <b>« Utiliser la position exacte »</b>.</li>
+    <li><b>Réglage général de Chrome.</b> Dans Chrome : <b>⋮</b> en haut à droite → <b>Paramètres</b> → <b>Paramètres des sites</b> → <b>Position</b>. Ce réglage doit être activé, et terrain-94.github.io ne doit pas apparaître dans <b>« Bloqués »</b> (sinon touche-le et choisis <b>Autoriser</b>).</li>
+  </ol></details>
+</template>
+<template id="t-android-samsung">
+  <details data-k="android-samsung"><summary>Android · Samsung Internet</summary>
+  <ol>
+    <li><b>Autoriser le site.</b> Menu <b>☰</b> en bas à droite → <b>Paramètres</b> → <b>Sites et téléchargements</b> → <b>Autorisations des sites</b> → <b>Position</b> : touche terrain-94.github.io et choisis <b>Autoriser</b> (ou supprime-le de la liste, puis reteste et réponds « Autoriser »).</li>
+    <li><b>Autoriser Samsung Internet dans le téléphone.</b> Paramètres → <b>Applications</b> → <b>Samsung Internet</b> → <b>Autorisations</b> → <b>Position</b> → <b>« Autoriser seulement si l'appli est en cours d'utilisation »</b>, et active <b>« Utiliser la position exacte »</b>.</li>
+  </ol></details>
+</template>
+<template id="t-android-firefox">
+  <details data-k="android-firefox"><summary>Android · Firefox</summary>
+  <ol>
+    <li>Touche le cadenas à gauche de l'adresse → <b>Position</b> → <b>Autorisé</b>. Sinon : <b>⋮</b> → <b>Paramètres</b> → <b>Autorisations de site</b> → <b>Exceptions</b> → terrain-94.github.io → <b>Position</b>.</li>
+    <li>Paramètres du téléphone → <b>Applications</b> → <b>Firefox</b> → <b>Autorisations</b> → <b>Position</b> → autoriser, avec la position exacte.</li>
+  </ol></details>
+</template>
+<template id="t-ios-safari">
+  <details data-k="ios-safari"><summary>iPhone · Safari</summary>
+  <ol>
+    <li><b>Autoriser le site.</b> Sur cette page, touche <b>« aA »</b> (ou l'icône à gauche de l'adresse) → <b>Réglages du site web</b> → <b>Localisation</b> → <b>Demander</b> ou <b>Autoriser</b>.</li>
+    <li><b>Autoriser Safari.</b> Réglages de l'iPhone → <b>Confidentialité et sécurité</b> → <b>Service de localisation</b> (activé) → <b>Sites web Safari</b> → <b>« Lorsque l'app est active »</b>, et active <b>« Position exacte »</b>.</li>
+    <li><b>Réglage général de Safari.</b> Réglages → <b>Apps</b> → <b>Safari</b> → <b>Localisation</b> → <b>Demander</b> (sur les anciennes versions : Réglages → Safari → Localisation).</li>
+  </ol></details>
+</template>
+<template id="t-ios-chrome">
+  <details data-k="ios-chrome"><summary>iPhone · Chrome</summary>
+  <ol>
+    <li>Réglages de l'iPhone → <b>Apps</b> → <b>Chrome</b> → <b>Position</b> → <b>« Lorsque l'app est active »</b>, et active <b>« Position exacte »</b>.</li>
+    <li>Ferme Chrome complètement, rouvre le lien, touche « Tester ma localisation » et réponds <b>« Autoriser »</b>.</li>
+  </ol></details>
+</template>
+<template id="t-ordi">
+  <details data-k="ordi"><summary>Ordinateur</summary>
+  <ol>
+    <li>Clique sur l'icône à gauche de l'adresse → <b>Position</b> (ou <b>Localisation</b>) → <b>Autoriser</b>, puis recharge la page.</li>
+    <li>Vérifie aussi que la localisation est autorisée pour ton navigateur dans les réglages de confidentialité de l'ordinateur.</li>
+  </ol></details>
+</template>
+
+<script>
+(function () {
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const android = /Android/.test(ua);
+  const inApp = /FBAN|FBAV|FB_IAB|Instagram|Messenger|LinkedInApp|Snapchat|Line\/|; wv\)/.test(ua);
+  let k = 'ordi';
+  if (ios) k = /CriOS/.test(ua) ? 'ios-chrome' : 'ios-safari';
+  else if (android) k = /SamsungBrowser/.test(ua) ? 'android-samsung' : /Firefox/.test(ua) ? 'android-firefox' : 'android-chrome';
+  const all = ['android-chrome', 'android-samsung', 'android-firefox', 'ios-safari', 'ios-chrome', 'ordi'];
+  const put = (id, key, open) => {
+    const n = document.getElementById('t-' + key).content.cloneNode(true);
+    if (open) n.querySelector('details').open = true;
+    document.getElementById(id).appendChild(n);
+  };
+  put('moi', k, true);
+  all.filter(x => x !== k).forEach(x => put('autres', x, false));
+  if (inApp) document.getElementById('inapp').hidden = false;
+
+  const etat = document.getElementById('etat');
+  const TXT = {
+    granted: ['ok', 'État de la localisation pour ce site : autorisée.'],
+    prompt: ['', 'État de la localisation pour ce site : pas encore autorisée. Touche « Tester ma localisation » et réponds « Autoriser ».'],
+    denied: ['ko', 'État de la localisation pour ce site : bloquée. Suis les étapes ci-dessous, puis reteste.']
+  };
+  const showState = s => { const t = TXT[s]; if (!t) return; etat.className = 'etat ' + t[0]; etat.textContent = t[1]; };
+  if (navigator.permissions && navigator.permissions.query) {
+    navigator.permissions.query({name: 'geolocation'}).then(p => { showState(p.state); p.onchange = () => showState(p.state); })
+      .catch(() => { etat.textContent = 'Touche « Tester ma localisation » pour vérifier.'; });
+  } else etat.textContent = 'Touche « Tester ma localisation » pour vérifier.';
+
+  const btn = document.getElementById('test'), res = document.getElementById('res');
+  const say = (cls, t) => { res.className = cls; res.textContent = t; };
+  btn.onclick = () => {
+    if (!navigator.geolocation) return say('ko', 'Ce navigateur ne donne pas accès à la localisation. Essaie avec Chrome ou Safari.');
+    btn.disabled = true; say('', 'Recherche de ta position… (jusqu’à 20 secondes)');
+    navigator.geolocation.getCurrentPosition(p => {
+      btn.disabled = false;
+      const acc = Math.round(p.coords.accuracy || 0);
+      if (acc > 1000) say('ko', 'Position trouvée, mais très approximative (à ' + (acc / 1000).toFixed(1).replace('.', ',') + ' km près) : active « Position exacte » / « Utiliser la position exacte » pour ton navigateur (étapes ci-dessous).');
+      else say('ok', 'Ça marche : position trouvée à ' + acc + ' m près. Retourne sur la carte et recharge-la si besoin.');
+    }, e => {
+      btn.disabled = false;
+      if (e.code === 1) say('ko', 'Toujours bloquée. Suis les étapes ci-dessous, ferme le navigateur, rouvre le lien et reteste.');
+      else if (e.code === 3) say('ko', 'Pas de position au bout de 20 secondes. Réessaie près d’une fenêtre ou dehors.');
+      else say('ko', 'Le téléphone ne donne pas de position : vérifie que la localisation du téléphone est activée, puis reteste.');
+    }, {enableHighAccuracy: true, timeout: 20000, maximumAge: 0});
+  };
+})();
+</script>
+</body>
+</html>
